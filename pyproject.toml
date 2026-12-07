@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "service-desk-cli"
+dynamic = ["version"]
+description = "sdesk: Jira Service Management requests from the command line (customer side)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Alexander Ledovsky" }]
+dependencies = []
+
+[project.scripts]
+sdesk = "service_desk_cli.cli:main"
+
+[tool.hatch.version]
+path = "src/service_desk_cli/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/service_desk_cli"]
